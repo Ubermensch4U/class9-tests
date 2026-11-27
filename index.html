@@ -81,7 +81,7 @@ A.innerHTML=`<div class="c"><h1>📘 Class 9 Physics</h1><div class="m">${S.test
 <label style="display:flex;align-items:center;color:var(--ink)"><input id="ck" type="checkbox">A parent or guardian is with me</label>
 <div class="err" id="er"></div>
 <button class="b" id="gb" onclick="go()">Start test</button></div>
-<div class="c m"><b>Before you start:</b> one question at a time, no going back, skipping is okay. Leaving this screen is recorded. This test helps find what to practise next.</div>`}
+<div class="c m"><b>Before you start:</b> one question at a time, no going back, skipping is okay. Leaving this screen is recorded. This test helps find what to practise next.</div><div class="m" style="text-align:center">page v7</div>`}
 
 async function go(){
 const cl=S.cls||Object.keys(ROSTER)[0],nm=$('nm').value,er=$('er');
@@ -93,7 +93,7 @@ const r=await post({action:'start',test:TEST,cls:cl,name:nm,parent:$('pn').value
 $('gb').disabled=false;
 if(!r.ok){
 if(r.error=='parent name does not match'){S.tries=(S.tries||0)+1;if(S.tries>=3){S.lock[nm]=1;S.tries=0;er.textContent='Too many tries. Please ask your teacher.'}else er.textContent='That doesn’t match. Check the spelling and try again.'}
-else er.textContent=({'time over':'Your time for this test is over. Please tell your teacher.','test is not live':'This test is not open right now.','network':'No connection. Check your internet and try again.'})[r.error]||'Something went wrong. Please tell your teacher.';
+else er.textContent=({'time over':'Your time for this test is over. Please tell your teacher.','test is not live':'This test is not open right now.','network':'No connection. Check your internet and try again.'})[r.error]||'Something went wrong ('+(r.error||'no reply')+'). Please tell your teacher.';
 return}
 S.tries=0;S.name=nm;S.cls=cl;_s=r.seed;Q=build();S.ans=Q.map(()=>null);let last=-1;
 Object.keys(r.answers||{}).forEach(k=>{const q=Q[k],v=r.answers[k];if(q&&v!=null){const i=q.t=='mc'?q.o.indexOf(v):0;S.ans[k]=q.t=='mc'?(i<0?null:i):v;last=Math.max(last,+k)}});
